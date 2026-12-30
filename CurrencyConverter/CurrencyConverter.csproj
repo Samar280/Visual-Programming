@@ -1,0 +1,79 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{7C1E4A52-9B7D-4E3A-9F1B-2A6D8C4E5F10}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>CurrencyConverter</RootNamespace>
+    <AssemblyName>CurrencyConverter</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Windows.Forms" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Models\CurrencyInfo.cs" />
+    <Compile Include="Models\ExchangeRateSnapshot.cs" />
+    <Compile Include="Models\RateFileData.cs" />
+    <Compile Include="Models\RatePoint.cs" />
+    <Compile Include="Models\RateStatistics.cs" />
+    <Compile Include="Services\AppServices.cs" />
+    <Compile Include="Services\FavoritesManager.cs" />
+    <Compile Include="Services\HistoryAnalyzer.cs" />
+    <Compile Include="Services\IAuthService.cs" />
+    <Compile Include="Services\ICurrencyConverter.cs" />
+    <Compile Include="Services\IRateReader.cs" />
+    <Compile Include="Services\JsonRateFileReader.cs" />
+    <Compile Include="Services\RateArchive.cs" />
+    <Compile Include="Services\RateFileReader.cs" />
+    <Compile Include="Services\SimpleAuthService.cs" />
+    <Compile Include="Services\UsdBasedConverter.cs" />
+    <Compile Include="Controls\LineChartControl.cs"><SubType>Component</SubType></Compile>
+    <Compile Include="Forms\ChildFormBase.cs"><SubType>Form</SubType></Compile>
+    <Compile Include="Forms\PairChosenEventArgs.cs" />
+    <Compile Include="Forms\LoginForm.cs"><SubType>Form</SubType></Compile>
+    <Compile Include="Forms\LoginForm.Designer.cs"><DependentUpon>LoginForm.cs</DependentUpon></Compile>
+    <Compile Include="Forms\MainForm.cs"><SubType>Form</SubType></Compile>
+    <Compile Include="Forms\MainForm.Designer.cs"><DependentUpon>MainForm.cs</DependentUpon></Compile>
+    <Compile Include="Forms\HomeForm.cs"><SubType>Form</SubType></Compile>
+    <Compile Include="Forms\HomeForm.Designer.cs"><DependentUpon>HomeForm.cs</DependentUpon></Compile>
+    <Compile Include="Forms\RatesForm.cs"><SubType>Form</SubType></Compile>
+    <Compile Include="Forms\RatesForm.Designer.cs"><DependentUpon>RatesForm.cs</DependentUpon></Compile>
+    <Compile Include="Forms\ConvertForm.cs"><SubType>Form</SubType></Compile>
+    <Compile Include="Forms\ConvertForm.Designer.cs"><DependentUpon>ConvertForm.cs</DependentUpon></Compile>
+    <Compile Include="Forms\FavoritesForm.cs"><SubType>Form</SubType></Compile>
+    <Compile Include="Forms\FavoritesForm.Designer.cs"><DependentUpon>FavoritesForm.cs</DependentUpon></Compile>
+    <Compile Include="Forms\HistoryForm.cs"><SubType>Form</SubType></Compile>
+    <Compile Include="Forms\HistoryForm.Designer.cs"><DependentUpon>HistoryForm.cs</DependentUpon></Compile>
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Data\2026-12-01.json"><CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory></Content>
+    <Content Include="Data\2026-12-02.json"><CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory></Content>
+    <Content Include="Data\2026-12-03.json"><CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory></Content>
+    <Content Include="Data\2026-12-04.json"><CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory></Content>
+    <Content Include="Data\2026-12-05.json"><CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory></Content>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
